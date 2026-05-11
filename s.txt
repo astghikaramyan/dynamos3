@@ -16,3 +16,58 @@ if:
           "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
           "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/sa-pubsub-ld%40ca-app-es-dev-444.iam.gserviceaccount.com"
         }'
+
+eda:
+  esb:
+    name: pms
+  offset:
+    strategy: earliest
+  destinationId: PMS
+  kafka:
+    group: offer-grs-ahpevents-consumer-grp
+    clientId: offer-grs-ahpevents-producer
+    hosts: KAFKA:9092
+    maxBatchSize: 1
+    topics: grs_ahpevents_hgw_high_priority_v1,grs_ahpevents_hgw_low_priority_v1
+    consumer:
+      count: 1,1
+    sasl:
+      username: offer-sync
+      password: offer-sync-pass
+    security:
+      protocol: PLAINTEXT
+  audit:
+    auditSource: offer-grs-ahpevents-consumer-v1.0
+    topic: grs_ahpevents_offer_auditlog_v1
+  error:
+    topic: grs_ahpevents_hgw_error_v2
+
+executor:
+  poolSize: 30-60
+  queueCapacity: 1000
+
+srs:
+  if:
+    executor:
+      poolSize: 30-60
+      queueCapacity: 1000
+
+if:
+  gcp:
+    non-avail:
+      topic: msg_archive_esb.src.non-avail
+    es:
+      project: ca-app-es-dev-444
+    isEnabled: true
+offer:
+  batch:
+    job:
+      endpoint:
+        url: http://WIREMOCK:8080/guests/v3/offer/executeJob?fileName={fileName}&key={key}
+
+fts:
+  freeVariables:
+    global:
+      service:
+        endpoint:
+          url: http://WIREMOCK:8080/v1/api/freeVariables/global/{code}
