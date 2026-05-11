@@ -1,0 +1,812 @@
+{
+  "meta": {
+    "generationTime": "2022-03-08T09:15:05.148Z"
+  },
+  "data": {
+    "creator": {
+      "vendorCode": "WEBWB",
+      "vendorTypes": [
+        3
+      ],
+      "channelCode": "WB",
+      "metricsCode": "WEB",
+      "channelSubCode": "WB"
+    },
+    "requestor": {
+      "vendorCode": "WEBWB",
+      "vendorTypes": [
+        3
+      ],
+      "channelCode": "WB",
+      "metricsCode": "WEB",
+      "channelSubCode": "WB"
+    },
+    "hotelReservation": {
+      "authenticatedUser": {
+        "userId": "WSIHG00WEB",
+        "userFirstName": "WSIHG00WEB",
+        "userLastName": "WSIHG00WEB"
+      },
+      "status": "MY",
+      "lastUpdateDateTime": "2022-03-08T09:15:04",
+      "lastUpdateDateTimeHotelLocalTime": "2022-03-08T10:15:04",
+      "imageStatus": "Committed",
+      "creationDateTime": "2022-03-08T09:11:15",
+      "reservationIds": {
+        "cfNumber": "28231847",
+        "imageId": 2,
+        "extCfNumber": {
+          "number": "1",
+          "source": "WB"
+        },
+        "committedSequenceNumber": 3
+      },
+      "hotels": [
+        {
+          "chainCode": "IHG",
+          "brandCode": "HI",
+          "propertyCode": "WRTHA",
+          "propertyName": "HOLIDAY INN HAYDOCK M6 J23",
+          "countryCode": "GB",
+          "cityCode": "LPL",
+          "regionCode": "6",
+          "propertyCurrency": "GBP"
+        }
+      ],
+      "type": "Individual",
+      "ratePlans": [
+        {
+          "code": "IGCOR",
+          "name": {
+            "en": [
+              "BEST FLEXIBLE RATE P1"
+            ]
+          },
+          "description": {
+            "en": [
+              "test"
+            ]
+          },
+          "areAmountsConfidential": false,
+          "isIdRequired": false,
+          "isLoyaltyIdRequired": false,
+          "isVoucherRequired": false,
+          "isRewardEarned": true,
+          "isTentativeAllowed": true,
+          "isGroupRatePlan": false,
+          "isFreeNight": false,
+          "isAwardAccepted": false,
+          "isPackage": false,
+          "isHouseUse": false,
+          "isComplimentary": false,
+          "types": [
+            "RPT4"
+          ],
+          "sellStrategyCode": "WKD",
+          "priceGridCode": "C1",
+          "cdNumber": "000251100",
+          "isCommissionable": true
+        }
+      ],
+      "products": [
+        {
+          "inventoryTypeCode": "CSTN",
+          "productCode": "SR",
+          "maximumNumberParticipant": 2,
+          "yieldClass": "02",
+          "inventoryTypeName": {
+            "en": [
+              "Standard Room"
+            ]
+          },
+          "pacCode": "VDVR",
+          "description": {
+            "en": [
+              "When you arrive at the hotel we will do our best to meet your room type preference This is subject to availability and cannot be guaranteed"
+            ]
+          }
+        }
+      ],
+      "segments": [
+        {
+          "propertyCode": "WRTHA",
+          "synchroNumber": 2,
+          "id": 1,
+          "creationDateTime": "2022-03-08T09:11:15",
+          "creationDateTimeHotelLocalTime": "2022-03-08T10:11:15",
+          "lastUpdateDateTime": "2022-03-08T09:15:04",
+          "lastUpdateDateTimeHotelLocalTime": "2022-03-08T10:15:04",
+          "start": "2022-05-27",
+          "end": "2022-05-30",
+          "segmentHolderId": 1,
+          "actionStatus": "NS",
+          "formOfPayment": {
+            "paymentInfo": {
+              "paymentType": 5,
+              "paymentCard": {
+                "cardCode": "MC",
+                "expireDate": "1225",
+                "cardNumber": {
+                  "token": "7551468612794444"
+                },
+                "cardHolderName": "Doe",
+                "isCNP": false
+              },
+              "paymentIntent": "Guarantee"
+            }
+          },
+          "offer": {
+            "productUses": [
+              {
+                "id": 1,
+                "period": {
+                  "start": "2022-05-27",
+                  "end": "2022-05-30"
+                },
+                "inventoryTypeCode": "CSTN",
+                "productRates": {
+                  "hasRateChange": true,
+                  "dailyRates": [
+                    {
+                      "start": "2022-05-27",
+                      "end": "2022-05-28",
+                      "dailyBaseOccRate": {
+                        "bsAmt": "119.00",
+                        "amtBfTx": "119.00",
+                        "amtAfTx": "132.95",
+                        "subTotalTaxes": [
+                          {
+                            "amount": "13.95",
+                            "isIncludedInRate": false
+                          }
+                        ]
+                      },
+                      "dailyExtraOccRate": {
+                        "bsAmt": "0.00",
+                        "amtBfTx": "0.00",
+                        "amtAfTx": "0.00",
+                        "subTotalTaxes": [
+                          {
+                            "amount": "0.00",
+                            "isIncludedInRate": false
+                          }
+                        ]
+                      },
+                      "dailyTotalRate": {
+                        "bsAmt": "119.00",
+                        "amtBfTx": "119.00",
+                        "amtAfTx": "132.95",
+                        "totalTaxes": "13.95",
+                        "taxList": [
+                          {
+                            "amount": "13.95",
+                            "isIncludedInRate": false,
+                            "otaCode": "FTT17",
+                            "taxDefIds": [
+                              0,
+                              1
+                            ]
+                          }
+                        ],
+                        "subTotalTaxes": [
+                          {
+                            "amount": "13.95",
+                            "isIncludedInRate": false
+                          }
+                        ],
+                        "rateDefId": 0
+                      }
+                    },
+                    {
+                      "start": "2022-05-28",
+                      "end": "2022-05-29",
+                      "dailyBaseOccRate": {
+                        "bsAmt": "149.00",
+                        "amtBfTx": "149.00",
+                        "amtAfTx": "164.45",
+                        "subTotalTaxes": [
+                          {
+                            "amount": "15.45",
+                            "isIncludedInRate": false
+                          }
+                        ]
+                      },
+                      "dailyExtraOccRate": {
+                        "bsAmt": "0.00",
+                        "amtBfTx": "0.00",
+                        "amtAfTx": "0.00",
+                        "subTotalTaxes": [
+                          {
+                            "amount": "0.00",
+                            "isIncludedInRate": false
+                          }
+                        ]
+                      },
+                      "dailyTotalRate": {
+                        "bsAmt": "149.00",
+                        "amtBfTx": "149.00",
+                        "amtAfTx": "164.45",
+                        "totalTaxes": "15.45",
+                        "taxList": [
+                          {
+                            "amount": "15.45",
+                            "isIncludedInRate": false,
+                            "otaCode": "FTT17",
+                            "taxDefIds": [
+                              0,
+                              1
+                            ]
+                          }
+                        ],
+                        "subTotalTaxes": [
+                          {
+                            "amount": "15.45",
+                            "isIncludedInRate": false
+                          }
+                        ],
+                        "rateDefId": 1
+                      }
+                    },
+                    {
+                      "start": "2022-05-29",
+                      "end": "2022-05-30",
+                      "dailyBaseOccRate": {
+                        "bsAmt": "85.00",
+                        "amtBfTx": "85.00",
+                        "amtAfTx": "97.25",
+                        "subTotalTaxes": [
+                          {
+                            "amount": "12.25",
+                            "isIncludedInRate": false
+                          }
+                        ]
+                      },
+                      "dailyExtraOccRate": {
+                        "bsAmt": "0.00",
+                        "amtBfTx": "0.00",
+                        "amtAfTx": "0.00",
+                        "subTotalTaxes": [
+                          {
+                            "amount": "0.00",
+                            "isIncludedInRate": false
+                          }
+                        ]
+                      },
+                      "dailyTotalRate": {
+                        "bsAmt": "85.00",
+                        "amtBfTx": "85.00",
+                        "amtAfTx": "97.25",
+                        "totalTaxes": "12.25",
+                        "taxList": [
+                          {
+                            "amount": "12.25",
+                            "isIncludedInRate": false,
+                            "otaCode": "FTT17",
+                            "taxDefIds": [
+                              0,
+                              1
+                            ]
+                          }
+                        ],
+                        "subTotalTaxes": [
+                          {
+                            "amount": "12.25",
+                            "isIncludedInRate": false
+                          }
+                        ],
+                        "rateDefId": 2
+                      }
+                    }
+                  ],
+                  "requestedRates": [
+                    {
+                      "start": "2022-05-27",
+                      "end": "2022-05-28",
+                      "base": {
+                        "amount": "119.00"
+                      }
+                    },
+                    {
+                      "start": "2022-05-28",
+                      "end": "2022-05-29",
+                      "base": {
+                        "amount": "149.00"
+                      }
+                    },
+                    {
+                      "start": "2022-05-29",
+                      "end": "2022-05-30",
+                      "base": {
+                        "amount": "85.00"
+                      }
+                    }
+                  ],
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 2,
+                        "start": "2022-05-29",
+                        "end": "2022-05-30",
+                        "amount": "85.00"
+                      }
+                    ]
+                  },
+                  "taxInclusionMode": "followHouse",
+                  "pricingFrequency": "PerNight",
+                  "pricingMethod": "PerProduct",
+                  "totalRate": {
+                    "daily": [
+                      {
+                        "bsAmt": "117.67",
+                        "amtBfTx": "117.67",
+                        "amtAfTx": "131.55",
+                        "amtType": "Average"
+                      },
+                      {
+                        "bsAmt": "119.00",
+                        "amtBfTx": "119.00",
+                        "amtAfTx": "132.95",
+                        "amtType": "Checkin"
+                      }
+                    ],
+                    "payableAmtAfTx": "394.65",
+                    "taxGroups": [
+                      {
+                        "amount": "41.65",
+                        "isIncludedInRate": false,
+                        "otaCode": "FTT17",
+                        "taxDefIds": [
+                          0,
+                          1
+                        ]
+                      }
+                    ],
+                    "bsAmt": "353.00",
+                    "amtBfTx": "353.00",
+                    "totalTaxes": "41.65",
+                    "amtAfTx": "394.65",
+                    "subTotalTaxes": [
+                      {
+                        "amount": "41.65",
+                        "isIncludedInRate": false
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "daily": [
+                      {
+                        "bsAmt": "117.67",
+                        "amtBfTx": "117.67",
+                        "amtAfTx": "131.55",
+                        "amtType": "Average"
+                      },
+                      {
+                        "bsAmt": "119.00",
+                        "amtBfTx": "119.00",
+                        "amtAfTx": "132.95",
+                        "amtType": "Checkin"
+                      }
+                    ],
+                    "payableAmtAfTx": "394.65",
+                    "taxGroups": [
+                      {
+                        "amount": "41.65",
+                        "isIncludedInRate": false,
+                        "otaCode": "FTT17",
+                        "taxDefIds": [
+                          0,
+                          1
+                        ]
+                      }
+                    ],
+                    "bsAmt": "353.00",
+                    "amtBfTx": "353.00",
+                    "totalTaxes": "41.65",
+                    "amtAfTx": "394.65",
+                    "subTotalTaxes": [
+                      {
+                        "amount": "41.65",
+                        "isIncludedInRate": false
+                      }
+                    ]
+                  },
+                  "totalExtraOccRate": {
+                    "payableAmtAfTx": "0.00",
+                    "taxGroups": [
+                      {
+                        "amount": "0.00",
+                        "isIncludedInRate": false,
+                        "otaCode": "FTT17",
+                        "taxDefIds": [
+                          0,
+                          1
+                        ]
+                      }
+                    ],
+                    "bsAmt": "0.00",
+                    "amtBfTx": "0.00",
+                    "totalTaxes": "0.00",
+                    "amtAfTx": "0.00",
+                    "subTotalTaxes": [
+                      {
+                        "amount": "0.00",
+                        "isIncludedInRate": false
+                      }
+                    ]
+                  }
+                },
+                "upgradedInventoryTypeCode": "CSTN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "count": 1,
+                    "otaCode": "AQC10",
+                    "guestType": "ADULT"
+                  }
+                ],
+                "totalGuestCounts": [
+                  {
+                    "count": 1,
+                    "otaCode": "AQC10",
+                    "guestType": "ADULT"
+                  }
+                ],
+                "isMainProduct": true,
+                "ratePlanCode": "IGCOR"
+              }
+            ],
+            "commission": {
+              "percent": "8.00"
+            },
+            "policies": {
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00",
+              "guarantee": {
+                "isRequired": true,
+                "acceptedGuarantees": {
+                  "acceptedFops": [
+                    "travelAgencyIata",
+                    "paymentCard"
+                  ],
+                  "creditCards": [
+                    "AX",
+                    "BE",
+                    "DC",
+                    "EC",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "earlyDeparture": {
+                "amount": "50.00",
+                "feeType": "Flat",
+                "feeValue": "50.00"
+              },
+              "cancellationNoShow": {
+                "deadline": {
+                  "dateTime": "2022-05-27T18:00:00",
+                  "deadlineType": "numberOfDaysBeforeCheckin",
+                  "deadlineValue": 0
+                },
+                "isGracePeriod": true,
+                "amount": "132.95",
+                "feeType": "FirstNight"
+              }
+            },
+            "totalRate": {
+              "daily": [
+                {
+                  "bsAmt": "117.67",
+                  "amtBfTx": "117.67",
+                  "amtAfTx": "131.55",
+                  "amtType": "Average"
+                },
+                {
+                  "bsAmt": "119.00",
+                  "amtBfTx": "119.00",
+                  "amtAfTx": "132.95",
+                  "amtType": "Checkin"
+                }
+              ],
+              "payableAmtAfTx": "394.65",
+              "taxGroups": [
+                {
+                  "amount": "41.65",
+                  "isIncludedInRate": false,
+                  "otaCode": "FTT17",
+                  "taxDefIds": [
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "bsAmt": "353.00",
+              "amtBfTx": "353.00",
+              "totalTaxes": "41.65",
+              "amtAfTx": "394.65",
+              "subTotalTaxes": [
+                {
+                  "amount": "41.65",
+                  "isIncludedInRate": false
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "daily": [
+                {
+                  "bsAmt": "117.67",
+                  "amtBfTx": "117.67",
+                  "amtAfTx": "131.55",
+                  "amtType": "Average"
+                },
+                {
+                  "bsAmt": "119.00",
+                  "amtBfTx": "119.00",
+                  "amtAfTx": "132.95",
+                  "amtType": "Checkin"
+                }
+              ],
+              "payableAmtAfTx": "394.65",
+              "taxGroups": [
+                {
+                  "amount": "41.65",
+                  "isIncludedInRate": false,
+                  "otaCode": "FTT17",
+                  "taxDefIds": [
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "bsAmt": "353.00",
+              "amtBfTx": "353.00",
+              "totalTaxes": "41.65",
+              "amtAfTx": "394.65",
+              "subTotalTaxes": [
+                {
+                  "amount": "41.65",
+                  "isIncludedInRate": false
+                }
+              ]
+            },
+            "totalExtraOccRate": {
+              "payableAmtAfTx": "0.00",
+              "taxGroups": [
+                {
+                  "amount": "0.00",
+                  "isIncludedInRate": false,
+                  "otaCode": "FTT17",
+                  "taxDefIds": [
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "bsAmt": "0.00",
+              "amtBfTx": "0.00",
+              "totalTaxes": "0.00",
+              "amtAfTx": "0.00",
+              "subTotalTaxes": [
+                {
+                  "amount": "0.00",
+                  "isIncludedInRate": false
+                }
+              ]
+            }
+          },
+          "creator": {
+            "vendorCode": "WEBWB",
+            "vendorTypes": [
+              3
+            ],
+            "channelCode": "WB",
+            "metricsCode": "WEB",
+            "channelSubCode": "WB"
+          },
+          "requestor": {
+            "vendorCode": "WEBWB",
+            "vendorTypes": [
+              3
+            ],
+            "channelCode": "WB",
+            "metricsCode": "WEB",
+            "channelSubCode": "WB"
+          },
+          "indicators": {
+            "isConfirmed": true,
+            "isPaidByPoints": false
+          },
+          "comments": [
+            {
+              "type": "supplementary info",
+              "text": [
+                "I need a King Size bed"
+              ],
+              "language": "EN"
+            }
+          ],
+          "factLines": {
+            "en": [
+              "RB AVAIL.MIN CK IN AGE IS 18.100 PCT",
+              "NONSMOKING HTL. 100GBP CASH PAYING GST",
+              "DEP. 10PCT DISCRETIONARY SVC CHG WILL BE",
+              "ADDED TO A DINING BILL FROM THE REST.",
+              "DOGS ALLOWED FOR 10GBP PER NT. TERMS",
+              "AND CONDITIONS APPLY. CALL HTL FOR INFO.",
+              "NO KENNELS. FREE DAILY SELF PARKING."
+            ]
+          },
+          "lateArrivalTime": "18:00:00",
+          "consolidatedSegmentStatus": "Guaranteed",
+          "segmentStatus": "MY",
+          "channelPreferredRate": "Check-in",
+          "channelExtraPersonChargeIncluded": false,
+          "taxDefinitions": [
+            {
+              "id": 0,
+              "taxTypeCode": "FTT17",
+              "description": {
+                "en": [
+                  "Not VAT"
+                ]
+              },
+              "chargeUnit": "PerPerson",
+              "chargeFrequency": "PerDay",
+              "values": [
+                {
+                  "value": "8.00"
+                }
+              ],
+              "computationType": "Flat",
+              "currency": "GBP",
+              "isIncluded": false,
+              "name": "current",
+              "start": "2022-05-27",
+              "end": "2022-05-30",
+              "computationMode": "TaxOnRate"
+            },
+            {
+              "id": 1,
+              "taxTypeCode": "FTT17",
+              "description": {
+                "en": [
+                  "Not VAT"
+                ]
+              },
+              "chargeUnit": "PerPerson",
+              "chargeFrequency": "PerDay",
+              "values": [
+                {
+                  "value": "5.00"
+                }
+              ],
+              "computationType": "Percentage",
+              "isIncluded": false,
+              "name": "current",
+              "start": "2022-05-27",
+              "end": "2022-05-30",
+              "computationMode": "TaxOnRate"
+            }
+          ],
+          "cancelByHotelOnly": false,
+          "corporateAccountInfo": [
+            {
+              "accountName": "ACCENTURE",
+              "accountSource": "loyalty",
+              "cdNumber": "000251100",
+              "isCdAutoAppended": false,
+              "isMainCorporateAccount": true,
+              "address": {
+                "addressLines": [
+                  "20 OLD BAILEY"
+                ],
+                "cityName": "LONDON",
+                "postalCode": "EC4M7AN",
+                "stateProv": "UNK",
+                "countryName": "GBR",
+                "type": 2
+              },
+              "telephone": {
+                "number": "13126930161",
+                "locationType": 7,
+                "deviceType": 1
+              }
+            }
+          ],
+          "totalSegment": {
+            "finalPriceAmt": "394.65"
+          }
+        }
+      ],
+      "userProfiles": [
+        {
+          "id": 1,
+          "personName": {
+            "surname": "Diamond Elite",
+            "givenName": "GC Account"
+          },
+          "addresses": [
+            {
+              "addressLines": [
+                "Park Street"
+              ],
+              "postalCode": "700010",
+              "county": "Township",
+              "stateProv": "Atlanta",
+              "companyName": "IHG",
+              "type": 1,
+              "unstructuredAddress": [
+                "string"
+              ]
+            }
+          ],
+          "loyaltyProgram": {
+            "loyaltyId": "157366143",
+            "programs": [
+              {
+                "programName": "PC",
+                "tierLevel": "SPRE"
+              }
+            ]
+          }
+        }
+      ],
+      "totalReservation": [
+        {
+          "bsAmt": "353.00",
+          "finalPriceAmt": "394.65",
+          "amtBfTx": "353.00",
+          "amtAfTx": "394.65",
+          "totalTaxes": "41.65",
+          "currency": "GBP"
+        }
+      ],
+      "totalOfActiveSegments": [
+        {
+          "bsAmt": "353.00",
+          "finalPriceAmt": "394.65",
+          "amtBfTx": "353.00",
+          "amtAfTx": "394.65",
+          "totalTaxes": "41.65",
+          "currency": "GBP",
+          "payableTotalTaxes": "0.00",
+          "payHotelTotalTaxes": "0.00"
+        }
+      ],
+      "sendUserNotification": false
+    },
+    "modificationChanges": [
+      {
+        "path": "/data/hotelReservation/lastUpdateDateTime",
+        "op": "upsert"
+      },
+      {
+        "path": "/data/hotelReservation/lastUpdateDateTimeHotelLocalTime",
+        "op": "upsert"
+      },
+      {
+        "path": "/data/hotelReservation/reservationIds",
+        "op": "upsert"
+      },
+      {
+        "path": "/data/hotelReservation/segments[id=1]/lastUpdateDateTime",
+        "op": "upsert"
+      },
+      {
+        "path": "/data/hotelReservation/segments[id=1]/lastUpdateDateTimeHotelLocalTime",
+        "op": "upsert"
+      },
+      {
+        "path": "/data/hotelReservation/segments[id=1]/indicators",
+        "op": "upsert"
+      },
+      {
+        "path": "/data/hotelReservation/segments[id=1]/comments",
+        "op": "upsert"
+      }
+    ],
+    "action": "Update"
+  }
+}

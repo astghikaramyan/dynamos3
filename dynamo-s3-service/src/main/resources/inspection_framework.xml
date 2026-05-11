@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:if="http://enterprise.ihg.com/schema/inspection-framework-1.0"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xmlns:task="http://www.springframework.org/schema/task"
+       xmlns="http://www.springframework.org/schema/beans"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+            http://enterprise.ihg.com/schema/inspection-framework-1.0 http://enterprise.ihg.com/schema/inspection-framework-1.0.xsd
+            http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd
+            http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task.xsd"
+       profile="if-enabled">
+
+    <bean id="restTemplateAutoConfigurer"
+          class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.RestTemplateAutoConfigurer" />
+
+    <bean id="RestTemplateLoggingProvider"
+          class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.RestTemplateLoggingProvider">
+        <constructor-arg ref="trafficInspector"/>
+    </bean>
+
+    <if:loggerRegistry cache="true">
+        <if:logger ref="consumerLogger" pattern=".*/offer/[0-9]*/.*"/>
+        <if:logger ref="consumerLogger" pattern=".*/bookings"/>
+        <if:logger ref="consumerLogger" pattern=".*/changelog"/>
+        <if:logger ref="consumerLogger" pattern=".*/potentialEnrollments"/>
+        <if:logger ref="consumerLogger" pattern=".*/permissions.*"/>
+        <if:logger ref="consumerLogger" pattern=".*/userPermissions"/>
+        <if:logger ref="consumerLogger" pattern=".*/customerRoomUpgrade"/>
+        <if:logger ref="consumerLogger" pattern=".*/communications/notifications"/>
+        <if:logger ref="consumerLogger" pattern=".*/roomUpgrades"/>
+        <if:logger ref="consumerLogger" pattern=".*/tapReservations.*"/>
+        <if:logger ref="producerLogger" pattern="${comm.esb.notifications.url}"/>
+        <if:logger ref="producerLogger" pattern="${comm.esb.room.upgrade.url}"/>
+        <if:logger ref="producerLogger" pattern=".*/profile/v1/summary/.*"/>
+        <if:logger ref="producerLogger" pattern=".*/hotels/v3/profiles/.*"/>
+        <if:logger ref="gcpLogger"/>
+    </if:loggerRegistry>
+
+    <if:trafficInspector id="trafficInspector" class="com.ihg.enterprise.inspection.core.TrafficInspector"/>
+
+    <bean id="producerLogger" class="com.ihg.enterprise.inspection.elk.ElkLogger">
+        <constructor-arg name="loggerName" value="producerLogger"/>
+    </bean>
+
+    <bean id="consumerLogger" class="com.ihg.enterprise.inspection.elk.ElkLogger">
+        <constructor-arg name="loggerName" value="consumerLogger"/>
+    </bean>
+
+    <task:executor id="logExecutor"
+                   pool-size="${executor.poolSize}"
+                   queue-capacity="${executor.queueCapacity}"/>
+
+    <bean id="gcpPublisher" class="com.ihg.enterprise.inspection.gcp.GCPPubSubPublisher">
+        <constructor-arg index="0" value="${if.gcp.es.project}" />
+        <constructor-arg index="1" value="${if.gcp.non-avail.topic}" />
+        <constructor-arg index="2" value="${if.gcp.scc.auth.key}" />
+        <constructor-arg index="3" value="${if.gcp.isEnabled}" />
+    </bean>
+    <bean id="gcpLogger" class="com.ihg.enterprise.inspection.gcp.GCPLogger">
+        <constructor-arg index="0" ref="logExecutor"/>
+        <constructor-arg index="1" ref="gcpPublisher" />
+        <constructor-arg index="2" value="${if.gcp.isEnabled}" />
+    </bean>
+
+    <if:extractorRegistry cache="true">
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/bookings">
+            <property name="targetSystem" value="offerSync"/>
+            <property name="operationName" value="searchReservations"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientRawDataExtractor"
+                pattern=".*/bookings">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientDataExtractor"
+                pattern=".*/bookings">
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/tapReservations.*">
+            <property name="targetSystem" value="offerSync"/>
+            <property name="operationName" value="tapReservations"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientRawDataExtractor"
+                pattern=".*/tapReservations.*">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientDataExtractor"
+                pattern=".*/tapReservations.*">
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/changelog">
+            <property name="targetSystem" value="offerSync"/>
+            <property name="operationName" value="compareReservations"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientRawDataExtractor"
+                pattern=".*/changelog">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientDataExtractor"
+                pattern=".*/changelog">
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/potentialEnrollments">
+            <property name="targetSystem" value="offerSync"/>
+            <property name="operationName" value="fetchPotentialEnrollments"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientRawDataExtractor"
+                pattern=".*/potentialEnrollments">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientDataExtractor"
+                pattern=".*/potentialEnrollments">
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/permissions.*">
+            <property name="targetSystem" value="offerSync"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientRawDataExtractor"
+                pattern=".*/permissions.*">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientDataExtractor"
+                pattern=".*/permissions.*">
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/userPermissions">
+            <property name="targetSystem" value="offerSync"/>
+            <property name="operationName" value="getPermissions"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientRawDataExtractor"
+                pattern=".*/userPermissions">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientDataExtractor"
+                pattern=".*/userPermissions">
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/customerRoomUpgrade">
+            <property name="targetSystem" value="offerSync"/>
+            <property name="operationName" value="customerRoomUpgrade"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientRawDataExtractor"
+                pattern=".*/customerRoomUpgrade">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientDataExtractor"
+                pattern=".*/customerRoomUpgrade">
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/communications/notifications">
+            <property name="targetSystem" value="offerSync"/>
+            <property name="operationName" value="communicationNotification"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientRawDataExtractor"
+                pattern=".*/communications/notifications">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientDataExtractor"
+                pattern=".*/communications/notifications">
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/roomUpgrades">
+            <property name="targetSystem" value="offerSync"/>
+            <property name="operationName" value="roomUpgrades"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientRawDataExtractor"
+                pattern=".*/roomUpgrades">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientDataExtractor"
+                pattern=".*/roomUpgrades">
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern="${comm.esb.notifications.url}">
+            <property name="operationName" value="memberNotifications"/>
+            <property name="targetSystem" value="CommESB"/>
+            <property name="serviceName" value="CommService"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateRawDataExtractor"
+                pattern="${comm.esb.notifications.url}">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateHttpDataExtractor"
+                pattern="${comm.esb.notifications.url}">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateHeaderExtractor"
+                pattern="${comm.esb.notifications.url}">
+            <property name="headerMapping" ref="outboundHeaderMapping"/>
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern="${comm.esb.room.upgrade.url}">
+            <property name="operationName" value="roomUpgrades"/>
+            <property name="targetSystem" value="CommESB"/>
+            <property name="serviceName" value="CommService"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateRawDataExtractor"
+                pattern="${comm.esb.room.upgrade.url}">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateHttpDataExtractor"
+                pattern="${comm.esb.room.upgrade.url}">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateHeaderExtractor"
+                pattern="${comm.esb.room.upgrade.url}">
+            <property name="headerMapping" ref="outboundHeaderMapping"/>
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/profile/v1/summary/.*">
+            <property name="operationName" value="memberProfile"/>
+            <property name="targetSystem" value="LoyaltyESB"/>
+            <property name="serviceName" value="LoyaltyService"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateRawDataExtractor"
+                pattern=".*/profile/v1/summary/.*">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateHttpDataExtractor"
+                pattern=".*/profile/v1/summary/.*">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateHeaderExtractor"
+                pattern=".*/profile/v1/summary/.*">
+            <property name="headerMapping" ref="outboundHeaderMapping"/>
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/hotels/v3/profiles/.*">
+            <property name="operationName" value="hotelContentServices"/>
+            <property name="targetSystem" value="HCS"/>
+            <property name="serviceName" value="HotelContentService"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateRawDataExtractor"
+                pattern=".*/hotels/v3/profiles/.*">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateHttpDataExtractor"
+                pattern=".*/hotels/v3/profiles/.*">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.enterprise.inspection.jaxrs.outbound.resttemplate.extractors.RestTemplateHeaderExtractor"
+                pattern=".*/hotels/v3/profiles/.*">
+            <property name="headerMapping" ref="outboundHeaderMapping"/>
+        </if:extractor>
+
+        <if:extractor class="com.ihg.enterprise.inspection.extractor.ConstantsExtractor"
+                      pattern=".*/offer/[0-9]*/.*">
+            <property name="targetSystem" value="offerSync"/>
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientRawDataExtractor"
+                pattern=".*/offer/[0-9]*/.*">
+        </if:extractor>
+        <if:extractor
+                class="com.ihg.offer.sync.inspection.extractor.HttpServletClientDataExtractor"
+                pattern=".*/offer/[0-9]*/.*">
+        </if:extractor>
+
+    </if:extractorRegistry>
+
+    <bean id="idGenerator" class="com.ihg.enterprise.inspection.core.IdGeneratorImpl"/>
+
+    <util:map id="outboundHeaderMapping" map-class="java.util.HashMap">
+        <entry key="IHG-TransactionId" value="transactionId"/>
+        <entry key="IHG-ChannelId" value="channelId"/>
+        <entry key="IHG-RequestorId" value="requestorId"/>
+    </util:map>
+</beans>

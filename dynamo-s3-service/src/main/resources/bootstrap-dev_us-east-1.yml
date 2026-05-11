@@ -1,0 +1,4 @@
+spring:
+  cloud:
+    config:
+      uri: https://iadd1-pub-int-cfg-ap.ihgext.global:8015/configuration

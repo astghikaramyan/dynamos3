@@ -1,0 +1,46 @@
+ingress:
+  healthCheck:
+    path: /guests/v3/offer/actuator
+    timeout: "30"
+  paths:
+    - /guests/v3/offer/*
+  tls:
+    - hosts:
+        - offersync.d.ni.microservices.ihg.com
+
+externalDns:
+  appName: offer-sync
+
+appdEnabled: false
+
+health:
+  livenessEndpoint: /guests/v3/offer/actuator/liveness
+  readinessEndpoint: /guests/v3/offer/actuator/readiness
+
+logging:
+  serviceAccount: middleware-logaggregator
+
+autoscaling:
+  minReplicas: 1
+  maxReplicas: 5
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 1024Mi
+  requests:
+    cpu: 250m
+    memory: 512Mi
+
+appName: "offer-sync"
+namespace: middleware
+
+tags:
+  wid: hrp
+  costCenter: 04813
+  biaTier: 3
+  pci: false
+
+containerPort: 8080
+replicaCount: 1
+maxSurge: 1

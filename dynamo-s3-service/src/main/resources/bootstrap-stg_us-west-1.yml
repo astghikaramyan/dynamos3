@@ -1,0 +1,4 @@
+spring:
+  cloud:
+    config:
+      uri: https://iadd1-st1-stg-cfg-ap.ihgint.global:8015/configuration

@@ -1,0 +1,88 @@
+awsRegion: us-east-1
+
+externalDns:
+  appName: offer-sync-dev
+
+logging:
+  region: us-east-1
+
+serviceAccount:
+  name: ' sa-ors-int'
+
+autoscaling:
+  minReplicas: 1
+  maxReplicas: 1
+  targetCPUUtilizationPercentage: 320
+
+containers:
+  - name: "offer-sync-dev"
+
+    containerEnvParams:
+      - SERVER_SERVLET_CONTEXT_PATH: "/guests/v3/offer"
+      - IS_JACOCO_ENABLED: false
+      - SPRING_PROFILES_ACTIVE: "dev_us-east-1,if-enabled"
+      - METRICS_ADDRESS: "NA"
+      - ENV: "dev"
+      - LOCATION: "us_east_1"
+      - Xmx: "512m"
+      - Xms: "512m"
+
+    containerPort: 8080
+    containerPortName: http
+
+    service:
+      name: http
+      type: ClusterIP
+      port: 80
+
+    resources:
+      limits:
+        cpu: 1000m
+        memory: 1024Mi
+      requests:
+        cpu: 250m
+        memory: 512Mi
+
+    livenessProbe:
+      initialDelaySeconds: 60
+      timeoutSeconds: 8
+      periodSeconds: 10
+      successThreshold: 1
+      failureThreshold: 3
+
+    readinessProbe:
+      initialDelaySeconds: 180
+      timeoutSeconds: 8
+      periodSeconds: 10
+      successThreshold: 1
+      failureThreshold: 6
+
+    health:
+      livenessEndpoint: /guests/v3/offer/actuator/liveness
+      readinessEndpoint: /guests/v3/offer/actuator/readiness
+
+    image:
+      appRepository: 411378987712.dkr.ecr.us-east-1.amazonaws.com/enterprise-ecr
+      pullPolicy: Always
+      # Overrides the image tag. Default is the chart appVersion.
+      appTag: "offer-sync-dev"
+      appImagePath: ""
+
+ingress:
+  healthCheck:
+    path: /guests/v3/offer/actuator/readiness
+    timeout: "30"
+    interval: "40"
+  paths:
+    - serviceName: offer-sync-dev
+      path: /guests/v3/offer/*
+      servicePort: 80
+  tls:
+    - hosts:
+        - offer-sync-dev.d.ni.microservices.ihg.com
+
+appName: "offer-sync-dev"
+appdEnabled: false
+
+replicaCount: 1
+maxSurge: 1

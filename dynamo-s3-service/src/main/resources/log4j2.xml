@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="INFO" monitorInterval="30">
+  <Properties>
+    <Property name="LOG_PATTERN">
+      offer-SYNC-${env:SPRING_PROFILES_ACTIVE:-default} - %d{ISO8601} %5p ${sys:PID} --- [%17.18t] %-40.40logger{1.} : %m%n%wEx
+    </Property>
+  </Properties>
+  <Appenders>
+    <Console name="ConsoleAppender" target="SYSTEM_OUT" follow="true">
+      <PatternLayout pattern="${LOG_PATTERN}" />
+    </Console>
+    <RollingFile name="offerActivityAppender">
+      <FileName>/var/log/containers/offer-loggers-${env:SPRING_PROFILES_ACTIVE:-default}.log</FileName>
+      <FilePattern>/var/log/containers/%d{yyyy-MM-dd-hh-mm}.offer-loggers-${env:SPRING_PROFILES_ACTIVE:-default}.zip</FilePattern>
+      <Policies>
+        <SizeBasedTriggeringPolicy size="100MB" />
+      </Policies>
+      <DefaultRolloverStrategy max="50"/>
+    </RollingFile>
+    <RollingFile name="FileAppender">
+      <FileName>/var/log/containers/offer-sync-${env:SPRING_PROFILES_ACTIVE:-default}.log</FileName>
+      <FilePattern>/var/log/containers/%d{yyyy-MM-dd-hh-mm}.offer-sync-${env:SPRING_PROFILES_ACTIVE:-default}.zip</FilePattern>
+      <PatternLayout pattern="${LOG_PATTERN}"/>
+      <Policies>
+        <SizeBasedTriggeringPolicy size="100MB" />
+      </Policies>
+      <DefaultRolloverStrategy max="50"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="ConsoleAppender" />
+      <AppenderRef ref="FileAppender" />
+    </Root>
+    <Logger name="com.ihg.offer.sync" level="WARN"/>
+    <Logger name="com.gemstone.gemfire.pdx.internal" level="WARN"/>
+    <Logger name="com.ihg.enterprise.eda.consumer" level="WARN"/>
+    <Logger name="org.apache.http.client.*" level="WARN"/>
+    <Logger name="org.apache.kafka.clients.*" level="WARN"/>
+    <Logger name="org.javers.core.*" level="WARN"/>
+    <Logger name="com.ihg.enterprise.inspection.gcp.GCPLogger" level="WARN"/>
+    <Logger name="consumerLogger" level="WARN"/>
+    <Logger name="producerLogger" level="WARN"/>
+    <Logger name="security.logger" level="INFO" additivity="false">
+      <AppenderRef ref="ConsoleAppender" />
+      <AppenderRef ref="offerActivityAppender"/>
+    </Logger>
+  </Loggers>
+</Configuration>

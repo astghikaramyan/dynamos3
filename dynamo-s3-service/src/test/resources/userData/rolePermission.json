@@ -1,0 +1,222 @@
+[
+	{
+		"role": "CORPORATE_ADMINISTRATOR",
+		"permission": {
+			"canAccess": false,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_CHANNEL_MGMT",
+		"permission": {
+			"canAccess": false,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_CONFIGURATION",
+		"permission": {
+			"canAccess": false,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_HOTEL_BUILD",
+		"permission": {
+			"canAccess": false,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_HOTEL_OPERATIONS_SUPPORT",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": true,
+			"canSendFolio": true,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_INVENTORY_MGMT",
+		"permission": {
+			"canAccess": false,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_PRICING_MGMT",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": true,
+			"canSendFolio": true,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_RATE_LOADING",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_REPORTING",
+		"permission": {
+			"canAccess": false,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_RESERVATION",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": true,
+			"canSendFolio": true,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_RESERVATION_SUPERVISOR",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": true,
+			"canSendFolio": true,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_RMH",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": true,
+			"canSendFolio": true,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "CORPORATE_VIEW_ONLY",
+		"permission": {
+			"canAccess": false,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "FRONT_DESK",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": false,
+			"canSendFolio": true,
+			"canSendGRU": true,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "FRONT_DESK_MANAGEMENT",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": true,
+			"canSendFolio": true,
+			"canSendGRU": true,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "GUEST_COMMUNICATIONS",
+		"permission": {
+			"canAccess": false,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "HOTEL_MANAGEMENT",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": true,
+			"canSendFolio": true,
+			"canSendGRU": true,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "RESERVATIONS",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": true,
+			"canSendFolio": true,
+			"canSendGRU": true,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "REVENUE_MANAGEMENT",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": true,
+			"canSendFolio": true,
+			"canSendGRU": true,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "ROOMS_DIVISION_MANAGEMENT",
+		"permission": {
+			"canAccess": true,
+			"canViewPII": true,
+			"canSendFolio": true,
+			"canSendGRU": true,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "SALES",
+		"permission": {
+			"canAccess": false,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	},
+	{
+		"role": "VIEW_ONLY",
+		"permission": {
+			"canAccess": false,
+			"canViewPII": false,
+			"canSendFolio": false,
+			"canSendGRU": false,
+			"isAdmin": false
+		}
+	}
+]

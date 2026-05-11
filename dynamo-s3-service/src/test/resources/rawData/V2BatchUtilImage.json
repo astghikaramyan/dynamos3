@@ -1,0 +1,423 @@
+{
+  "reservations": {
+    "creator": {
+      "vendorCode": "BKGTL",
+      "vendorTypes": [
+        1,
+        2
+      ],
+      "channelCode": "BT",
+      "metricsCode": "BKT",
+      "channelSubCode": "BT"
+    },
+    "requestor": {
+      "vendorCode": "BKGTL",
+      "vendorTypes": [
+        1,
+        2
+      ],
+      "channelCode": "BT",
+      "metricsCode": "BKT",
+      "channelSubCode": "BT"
+    },
+    "hotelReservation": {
+      "authenticatedUser": {
+        "userId": "WSIHG00CHL",
+        "userFirstName": "WSIHG00CHL",
+        "userLastName": "WSIHG00CHL"
+      },
+      "resStatus": "BK",
+      "lastUpdateDateTime": "2022-05-11T06:52:31",
+      "lastUpdateDateTimeHotelLocalTime": "2022-05-11T07:52:31",
+      "imageStatus": "Committed",
+      "createDateTime": "2022-05-11T06:52:31",
+      "reservationIds": {
+        "cfNumber": "85034024",
+        "imageId": 0,
+        "committedSequenceNumber": 1
+      },
+      "hotels": [
+        {
+          "chainCode": "IHG",
+          "brandCode": "IC",
+          "propertyCode": "LONHB",
+          "propertyName": "LONDON PARK LANE",
+          "countryCode": "GB",
+          "cityCode": "LON",
+          "regionCode": "6",
+          "propertyCurrency": "GBP"
+        }
+      ],
+      "ratePlans": [
+        {
+          "code": "IGCOR",
+          "name": {
+            "en": [
+              "BEST FLEXIBLE RATE"
+            ]
+          },
+          "areAmountsConfidential": false,
+          "isIdRequired": false,
+          "isLoyaltyIdRequired": false,
+          "isVoucherRequired": false,
+          "isRewardEarned": true,
+          "isTentative": false,
+          "isGroupRatePlan": false,
+          "isFreeNight": false,
+          "isAwardAccepted": false,
+          "isPackage": false,
+          "types": [
+            "RPT4"
+          ],
+          "sellStrategyCode": "MWK",
+          "priceGridCode": "C1",
+          "isCommissionable": true,
+          "taxInclusionMode": "followHouse"
+        }
+      ],
+      "products": [
+        {
+          "productCode": "KNGN",
+          "productTypeCode": "SR",
+          "productClass": "01",
+          "extraPersonStart": 3,
+          "maximumNumberParticipant": 7,
+          "productName": {
+            "en": [
+              "KNG LEISURE NONSMOKE"
+            ]
+          },
+          "attributeCodes": [
+            "NSMK"
+          ]
+        }
+      ],
+      "attributes": [
+        {
+          "code": "NSMK"
+        }
+      ],
+      "segments": [
+        {
+          "propertyCode": "LONHB",
+          "synchroNumber": 1,
+          "id": 1,
+          "createDateTime": "2022-05-11T06:52:31",
+          "createDateTimeHotelLocalTime": "2022-05-11T07:52:31",
+          "lastUpdateDateTime": "2022-05-11T06:52:31",
+          "lastUpdateDateTimeHotelLocalTime": "2022-05-11T07:52:31",
+          "start": "2022-05-11",
+          "end": "2022-05-12",
+          "segmentHolderId": 1,
+          "customData": {
+            "commSms": [
+              "1111111111"
+            ],
+            "reservationSubType": [
+              "LU",
+              "AIO"
+            ]
+          },
+          "actionStatus": "NS",
+          "formOfPayment": {
+            "paymentInfo": {
+              "paymentType": 5,
+              "paymentCard": {
+                "cardCode": "MC",
+                "expireDate": "1222",
+                "cardNumber": {
+                  "token": "7551468612794444"
+                }
+              },
+              "paymentIntent": "Guarantee"
+            }
+          },
+          "offer": {
+            "productUses": [
+              {
+                "dailyExtraPersonCharge": "60.00",
+                "dailyRates": [
+                  {
+                    "start": "2022-05-11",
+                    "end": "2022-05-12",
+                    "dailyBaseOccRate": {
+                      "bsAmt": "799.00"
+                    }
+                  }
+                ],
+                "pricingFrequency": "Day",
+                "pricingMethod": "Per use",
+                "periods": [
+                  {
+                    "start": "2022-05-11",
+                    "end": "2022-05-12"
+                  }
+                ],
+                "productCode": "KNGN",
+                "quantity": 1,
+                "guestCounts": {
+                  "AQC10": 1
+                },
+                "totalGuestCount": {
+                  "AQC10": 1
+                }
+              }
+            ],
+            "requestedRates": [
+              {
+                "start": "2022-05-11",
+                "end": "2022-05-12",
+                "base": {
+                  "amount": "799.00"
+                }
+              }
+            ],
+            "ratesDefinition": {
+              "rates": [
+                {
+                  "id": 0,
+                  "start": "2022-05-11",
+                  "end": "2022-05-12",
+                  "amount": "799.00"
+                }
+              ]
+            },
+            "dailyRates": [
+              {
+                "start": "2022-05-11",
+                "end": "2022-05-12",
+                "dailyBaseOccRate": {
+                  "bsAmt": "799.00",
+                  "amtBfTx": "665.83",
+                  "amtAfTx": "799.00"
+                },
+                "dailyExtraOccRate": {
+                  "bsAmt": "0.00",
+                  "amtBfTx": "0.00",
+                  "amtAfTx": "0.00"
+                },
+                "dailyTotalRate": {
+                  "bsAmt": "799.00",
+                  "amtBfTx": "665.83",
+                  "amtAfTx": "799.00",
+                  "taxGroups": [
+                    {
+                      "code": "FTT17",
+                      "amount": "133.17",
+                      "isIncludedInRate": true,
+                      "taxDefIds": [
+                        0
+                      ]
+                    }
+                  ],
+                  "rateDefId": 0
+                }
+              }
+            ],
+            "totalRate": {
+              "daily": [
+                {
+                  "amtBfTx": "665.83",
+                  "amtAfTx": "799.00",
+                  "bsAmt": "799.00",
+                  "amtType": "Average"
+                },
+                {
+                  "amtBfTx": "665.83",
+                  "amtAfTx": "799.00",
+                  "bsAmt": "799.00",
+                  "amtType": "Checkin"
+                }
+              ],
+              "payableAmtAfTx": "799.00",
+              "amtBfTx": "665.83",
+              "amtAfTx": "799.00",
+              "bsAmt": "799.00",
+              "totalTaxes": "133.17",
+              "taxGroups": [
+                {
+                  "code": "FTT17",
+                  "amount": "133.17",
+                  "isIncludedInRate": true,
+                  "taxDefIds": [
+                    0
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "daily": [
+                {
+                  "amtBfTx": "665.83",
+                  "amtAfTx": "799.00",
+                  "bsAmt": "799.00",
+                  "amtType": "Average"
+                },
+                {
+                  "amtBfTx": "665.83",
+                  "amtAfTx": "799.00",
+                  "bsAmt": "799.00",
+                  "amtType": "Checkin"
+                }
+              ],
+              "payableAmtAfTx": "799.00",
+              "amtAfTx": "799.00",
+              "amtBfTx": "665.83",
+              "totalTaxes": "133.17",
+              "taxGroups": [
+                {
+                  "code": "FTT17",
+                  "amount": "133.17",
+                  "isIncludedInRate": true,
+                  "taxDefIds": [
+                    0
+                  ]
+                }
+              ],
+              "bsAmt": "799.00"
+            },
+            "ratePlanCode": "IGCOR",
+            "hasRateChange": false,
+            "commission": {
+              "percent": "10.00"
+            },
+            "policies": {
+              "checkinTime": "15:00:00",
+              "checkoutTime": "12:00:00",
+              "guarantee": {
+                "isRequired": true,
+                "acceptedGuarantees": [
+                  "travelAgencyIata",
+                  "paymentCard"
+                ]
+              },
+              "cancellationNoShow": {
+                "deadline": {
+                  "dateTime": "2022-05-09T07:52:32",
+                  "deadlineType": "atBooking"
+                },
+                "isGracePeriod": false,
+                "amount": "799.00",
+                "feeType": "Nights",
+                "feeValue": "1"
+              }
+            },
+            "totalExtraOccRate": {
+              "payableAmtAfTx": "0.00",
+              "amtAfTx": "0.00",
+              "amtBfTx": "0.00",
+              "totalTaxes": "0.00",
+              "taxGroups": [
+                {
+                  "code": "FTT17",
+                  "amount": "0.00",
+                  "isIncludedInRate": true,
+                  "taxDefIds": [
+                    0
+                  ]
+                }
+              ],
+              "bsAmt": "0.00"
+            }
+          },
+          "creator": {
+            "vendorCode": "BKGTL",
+            "vendorTypes": [
+              1,
+              2
+            ],
+            "channelCode": "BT",
+            "metricsCode": "BKT",
+            "channelSubCode": "BT"
+          },
+          "requestor": {
+            "vendorCode": "BKGTL",
+            "vendorTypes": [
+              1,
+              2
+            ],
+            "channelCode": "BT",
+            "metricsCode": "BKT",
+            "channelSubCode": "BT"
+          },
+          "indicators": {
+            "isConfirmed": true,
+            "isPaidByPoints": false
+          },
+          "telephones": [
+            {
+              "number": "1111111111",
+              "deviceType": 5
+            }
+          ],
+          "factLines": {
+            "en": [
+              "RB GBP 60 (KSUG,KDXG,KFTG,XKLG,XEXG).",
+              "10 PCT TA CMSN.ENGLISH BKFST AT GBP 28.",
+              "ACCEPT PYMT BY 3RD PARTY CC. MIN CK IN",
+              "AGE IS 18. CASH PAYING DEP GBP150.",
+              "24HR VALET PRKNG AT GBP50.",
+              "Pets Allowed. Dogs up to 12KG. 50GBP per",
+              "stay. Call hotel for details."
+            ]
+          },
+          "lateArrivalTime": "16:00:00",
+          "consolidatedSegmentStatus": "Guaranteed",
+          "segmentStatus": "BK",
+          "channelPreferredRate": "Check-in",
+          "channelExtraPersonChargeIncluded": false,
+          "taxDefinitions": [
+            {
+              "id": 0,
+              "code": "FTT17",
+              "description": {
+                "en": [
+                  "VAT"
+                ]
+              },
+              "chargeUnit": "PerProduct",
+              "chargeFrequency": "PerNight",
+              "value": "20.00",
+              "valueType": "Percent",
+              "isInclusive": true,
+              "start": "2022-05-11",
+              "end": "2022-05-12"
+            }
+          ],
+          "cancelByHotelOnly": false,
+          "totalSegment": {
+            "finalPriceAmt": "799.00"
+          }
+        }
+      ],
+      "userProfiles": [
+        {
+          "id": 1,
+          "personName": {
+            "surname": "Doe",
+            "givenName": "John",
+            "namePrefix": "Mr"
+          },
+          "telephones": [
+            {
+              "number": "1111111111",
+              "deviceType": 5
+            }
+          ]
+        }
+      ],
+      "totalReservation": [
+        {
+          "totalTaxes": "133.17",
+          "currency": "GBP",
+          "finalPriceAmt": "799.00",
+          "amtBfTx": "665.83",
+          "bsAmt": "799.00",
+          "amtAfTx": "799.00"
+        }
+      ]
+    },
+    "action": "Create"
+  },
+  "generationTime": "2022-05-11T06:52:32.759Z"
+}

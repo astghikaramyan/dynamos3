@@ -1,0 +1,15 @@
+target
+/target/**
+test-output
+.settings
+.classpath
+.project
+.idea
+*.iml
+targetdeploy/
+*.log
+*.jar
+offer-sync-test/build/*
+
+# CodeSight and Coverity
+/.synopsys

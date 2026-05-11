@@ -1,0 +1,1269 @@
+openapi: 3.0.1
+info:
+  title: Historic Reservation Search
+  description: |
+    Search for reservations.
+  version: 1.0.1
+  x-classification:  API
+servers:
+  - url: https://int-api.ihg.com/guests/v3/offer
+    variables:
+      basePath:
+        default: history
+    x-WID: hrs
+paths:
+  /userpermissions:
+    get:
+      tags:
+        - getPermissions
+      summary:  get logged in user's permissions
+      description:  |
+        Used by UI to get user permissions so that the UI looks proper for them.
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/userPermissionsResult'
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+
+  /bookings:
+    post:
+      tags:
+        - findReservations
+      summary: find matching historic reservations
+      description: |
+        Current reservation history is saved for 2 years.  This path will search these reservations for the requested matching criteria.
+
+        ####
+           <h1>Service Metadata</h1>
+
+          <b>Service Level Agreement (SLA) between ESB and Apigee</b>
+
+          <ul>
+            <li>Average Supported Transactions Per Hour - 10,000</li>
+            <li>Peak Supported Transactions Per Hour - 20,000</li>
+            <li>Average Response Time - 1000 milliseconds</li>
+          </ul>
+
+          <b>Testability Requirements</b>
+
+          <ul>
+            <li>Virtualized? No</li>
+          </ul>
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+        - name: checkInDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: checkOutDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: last4CreditCardDigits
+          in: query
+          schema:
+            type: string
+        - name: token
+          in: query
+          schema:
+            type: string
+        - name: confirmationNumber
+          in: query
+          schema:
+            type: string
+        - name: cancellationNumber
+          in: query
+          schema:
+            type: string
+        - name: givenName
+          in: query
+          schema:
+            type: string
+        - name: surName
+          in: query
+          schema:
+            type: string
+        - name: loyaltyId
+          in: query
+          schema:
+            type: string
+        - name: email
+          in: query
+          schema:
+            type: string
+        - name: hotelMnemonic
+          in: query
+          schema:
+            type: string
+        - name: travelAgentId
+          in: query
+          schema:
+            type: string
+        - name: thirdPartyConfirmationNumber
+          in: query
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          description: 'Allows user to specify how many hotels to provide in the response on radius search or when providing a availability for a list of hotels.  Using this can significantly improve performance.'
+          schema:
+            type: integer
+        - name: pageNumber
+          in: query
+          description: 'Used in conjunction with pageSize, allows user to specify which set of hotels to provide in the response on radius search or when providing a list of hotels'
+          schema:
+            type: integer
+
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/findResult'
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        405:
+          description: Method Not Allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        407:
+          description: Proxy authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        429:
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        default:
+          description: Unknown error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+      security:
+        - ApiKey: []
+  /{confirmationNumber}/{confirmationDate}:
+    get:
+      tags:
+        - getReservationHistory
+      summary: retrieve all history images of a single reservation using partition key of (confirmationNumber, confirmationDate)
+      description: |
+        Reservation images will be returned in order from newest to oldest
+
+        ####
+           <h1>Service Metadata</h1>
+
+          <b>Service Level Agreement (SLA) between ESB and Apigee</b>
+
+          <ul>
+            <li>Average Supported Transactions Per Hour - 10,000</li>
+            <li>Peak Supported Transactions Per Hour - 20,000</li>
+            <li>Average Response Time - 1000 milliseconds</li>
+          </ul>
+
+          <b>Testability Requirements</b>
+
+          <ul>
+            <li>Virtualized? No</li>
+          </ul>
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+        - name: confirmationNumber
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: confirmationDate
+          in: path
+          required: true
+          schema:
+            type: string
+
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/retrieveResult'
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        405:
+          description: Method Not Allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        407:
+          description: Proxy authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        429:
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        default:
+          description: Unknown error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+      security:
+        - ApiKey: []
+
+  /{confirmationNumber}/{confirmationDate}/{imageId}:
+    get:
+      tags:
+        - getReservationImage
+      summary: retrieve a single reservation image using partition key of (confirmationNumber, confirmationDate, imageId)
+      description: |
+        Reservation images will be returned in order from newest to oldest
+
+        ####
+           <h1>Service Metadata</h1>
+
+          <b>Service Level Agreement (SLA) between ESB and Apigee</b>
+
+          <ul>
+            <li>Average Supported Transactions Per Hour - 10,000</li>
+            <li>Peak Supported Transactions Per Hour - 20,000</li>
+            <li>Average Response Time - 1000 milliseconds</li>
+          </ul>
+
+          <b>Testability Requirements</b>
+
+          <ul>
+            <li>Virtualized? No</li>
+          </ul>
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+        - name: confirmationNumber
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: confirmationDate
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: imageId
+          in: path
+          required: true
+          schema:
+            type: string
+
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/retrieveResultList'
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        405:
+          description: Method Not Allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        407:
+          description: Proxy authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        429:
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        default:
+          description: Unknown error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+      security:
+        - ApiKey: []
+
+  /{confirmationNumber}/{confirmationDate}/{imageId}/changelog:
+    get:
+      tags:
+        - getReservationChangelog
+      summary: compares specified image to previous image
+      description: |
+        create a log of all of the changes to the specified image
+
+        ####
+           <h1>Service Metadata</h1>
+
+          <b>Service Level Agreement (SLA) between ESB and Apigee</b>
+
+          <ul>
+            <li>Average Supported Transactions Per Hour - 10,000</li>
+            <li>Peak Supported Transactions Per Hour - 20,000</li>
+            <li>Average Response Time - 1000 milliseconds</li>
+          </ul>
+
+          <b>Testability Requirements</b>
+
+          <ul>
+            <li>Virtualized? No</li>
+          </ul>
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+        - in: path
+          name: confirmationNumber
+          schema:
+            type: string
+          required: true
+        - in: path
+          name: confirmationDate
+          schema:
+            type: string
+          required: true
+        - in: path
+          name: imageId
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/changelog'
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        405:
+          description: Method Not Allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        407:
+          description: Proxy authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        429:
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        default:
+          description: Unknown error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+      security:
+        - ApiKey: []
+  /potentialEnrollments:
+    get:
+      tags:
+        - getPotentialEnrollments
+      summary: returns potential enrollment counts
+      description: |
+        Returns counts of nonmember reservations for the requested hotel and date
+
+        PotentialEnrollments is defined as totalNumberOfReservations{PERIOD} - totalNumberOfReservationsWithLoyaltyId{PERIOD}
+
+        ####
+           <h1>Service Metadata</h1>
+
+          <b>Service Level Agreement (SLA) between ESB and Apigee</b>
+
+          <ul>
+            <li>Average Supported Transactions Per Hour - 10,000</li>
+            <li>Peak Supported Transactions Per Hour - 20,000</li>
+            <li>Average Response Time - 1000 milliseconds</li>
+          </ul>
+
+          <b>Testability Requirements</b>
+
+          <ul>
+            <li>Virtualized? No</li>
+          </ul>
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+        - in: query
+          name: hotelMnemonic
+          schema:
+            type: string
+          required: true
+        - in: query
+          name: date
+          schema:
+            type: string
+            format: date
+          required: true
+
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/potentialEnrollments'
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        405:
+          description: Method Not Allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        407:
+          description: Proxy authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        429:
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        default:
+          description: Unknown error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+      security:
+        - ApiKey: []  
+  /permissions:
+    get:
+      tags:
+        - Permissions
+      summary: lists all permission mappings
+      description: |
+        Returns counts of nonmember reservations for the requested hotel and date
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolePermissions'
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        405:
+          description: Method Not Allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        407:
+          description: Proxy authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        429:
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        default:
+          description: Unknown error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+      security:
+        - ApiKey: []  
+
+    post:
+      tags:
+        - Permissions
+      summary: create a new permission mapping
+      description: |
+        Create a new role->PERM mapping
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+      requestBody:
+        description: A role to permission mapping.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RolePermission'
+
+      responses:
+        201:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolePermission'
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        405:
+          description: Method Not Allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        407:
+          description: Proxy authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        429:
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        default:
+          description: Unknown error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+      security:
+        - ApiKey: []  
+
+  /permissions/{id}:
+    get:
+      tags:
+        - Permissions
+      summary: read permission mapping
+      description: |
+        Read an existing role->PERM mapping
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolePermission'
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        405:
+          description: Method Not Allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        407:
+          description: Proxy authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        429:
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        default:
+          description: Unknown error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+      security:
+        - ApiKey: []
+  
+    put:
+      tags:
+        - Permissions
+      summary: update permission mapping
+      description: |
+        Update an existing role->PERM mapping
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      requestBody:
+        description: A role to permission mapping.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RolePermission'
+
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolePermission'
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        405:
+          description: Method Not Allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        407:
+          description: Proxy authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        429:
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        default:
+          description: Unknown error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+      security:
+        - ApiKey: []
+    delete:
+      tags:
+        - Permissions
+      summary: delete permission mapping
+      description: |
+        Delete an existing role->PERM mapping
+      parameters:
+        - name: IHG-TransactionId
+          in: header
+          description: transaction id associated with request (GUID).
+          schema:
+            type: string
+            example: 26837d7c-bd4a-4779-a540-cbbf206fd5c1
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+
+      responses:
+        204:
+          description: OK
+        400:
+          description: Bad Request
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        404:
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        405:
+          description: Method Not Allowed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        407:
+          description: Proxy authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        429:
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        500:
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+        default:
+          description: Unknown error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Errors'
+      security:
+        - ApiKey: []
+
+components:
+  schemas:
+    RolePermissions:
+      type: array
+      description:  list of RolePermission
+      items:
+        $ref: '#/components/schemas/RolePermission'
+    RolePermission:
+      description:  Role-permission mapping.
+      type: object
+      required:
+        - role
+        - permission
+      properties:
+        role:
+          type: string
+          example:  "SOME_ROLE"
+        permission:
+          $ref: '#/components/schemas/Permission'
+    Permission:
+      description:  Weboffer permission object
+      required:
+        - canAccess
+        - canViewPII
+        - canSendFolio
+        - canSendGRU
+        - isAdmin
+      properties:
+        canAccess:
+          type: boolean
+          default: false
+        canViewPII:
+          type: boolean
+          default: false
+        canSendFolio:
+          type: boolean
+          default: false
+        canSendGRU:
+          type: boolean
+          default: false
+        isAdmin:
+          type: boolean
+          default: false
+
+    UserPermission:
+      description:  Current user's permissions
+      required:
+        - permission
+        - aclType
+      properties:
+        permission:
+          $ref: '#/components/schemas/Permission'
+        aclType:
+          type: string
+          default: "USE_LIST"
+          enum:
+            - "ALL"
+            - "USE_LIST"
+        acls:
+          type: array
+          description: list of hotelMnemonics this user can can view, only present if aclType is USE_LIST
+          default: ["ATLCP","ATLFR"]
+          items:
+            $ref: '#/components/schemas/hotelMnemonic'
+
+    hotelMnemonic:
+      type: string
+
+    potentialEnrollments:
+      type: object
+      required: 
+        - monthToDate
+        - quarterToDate
+      properties:
+        monthToDate:
+          $ref: '#/components/schemas/potentialEnrollmentAmount'
+        quarterToDate:
+          $ref: '#/components/schemas/potentialEnrollmentAmount'
+
+    potentialEnrollmentAmount:
+        type: integer
+
+    changelog:
+      type: object
+      required:
+        - imageDifference
+        - image
+        - previousImage
+      properties:
+        imageDifference:
+          $ref: '#/components/schemas/imageDifferences'
+        image:
+          type: object
+          description: the synchronizeReservation message
+        previousImage:
+          type: object
+          description: the synchronizeReservation message preceding the requested image
+
+    imageDifferences:
+      type: array
+      description: a list of changes detected between image and previousImage
+      items:
+        $ref: '#/components/schemas/imageDifference'
+
+    imageDifference:
+      type: object
+      properties:
+        op:
+          $ref: '#/components/schemas/op'
+        path:
+          type: string
+        value:
+          type: string
+        previousValue:
+          type: string
+    op:
+      description: "Operation used for the change"
+      type: "string"
+      enum:
+        - "add"
+        - "remove"
+        - "replace"
+        - "move"
+        - "copy"
+
+    userPermissionsResult:
+      type: object
+      properties:
+        userPermission:
+          $ref: '#/components/schemas/UserPermission'
+
+    findResult:
+      type: object
+      properties:
+        searchCriteria:
+          description: a response echoing back the requested query
+          type: string
+        numberResultsFound:
+          type: number
+        results:
+          $ref: '#/components/schemas/findResultList'
+        userPermission:
+          $ref: '#/components/schemas/UserPermission'
+
+    findResultList:
+      type: array
+      items:
+        $ref: '#/components/schemas/SyncResListRow'
+    SyncResListRow:
+      description: contains all indexed attributes without rawData, version
+      type: object
+      properties:
+        checkInDate:
+          type: string
+          format: date
+        checkOutDate:
+          type: string
+          format: date
+        token:
+          type: string
+        confirmationNumber:
+          type: string
+        confirmationDate:
+          type: string
+          format: date
+        imageId:
+          type: string
+        cancellationNumber:
+          type: string
+        givenName:
+          type: string
+        surName:
+          type: string
+        loyaltyId:
+          type: string
+        email:
+          type: string
+        hotelMnemonic:
+          type: string
+        travelAgentId:
+          type: string
+        thirdPartyConfirmationNumber:
+          type: string
+    retrieveResult:
+      type: object
+      properties:
+        retrieveCriteria:
+          description: a response echoing back the requested query params
+          type: string
+        numberImagesFound:
+          type: number
+        usdConversionFactor:
+          type: string
+        results:
+          $ref: '#/components/schemas/retrieveResultList'
+        userPermission:
+          $ref: '#/components/schemas/UserPermission'
+
+    retrieveResultList:
+      type: array
+      items:
+        $ref: '#/components/schemas/SyncResRow'
+    SyncResRow:
+      type: object
+      properties:
+        checkInDate:
+          type: string
+          format: date
+        checkOutDate:
+          type: string
+          format: date
+        token:
+          type: string
+        confirmationNumber:
+          type: string
+        confirmationDate:
+          type: string
+          format: date
+        imageId:
+          type: string
+        cancellationNumber:
+          type: string
+        givenName:
+          type: string
+        surName:
+          type: string
+        loyaltyId:
+          type: string
+        email:
+          type: string
+        hotelMnemonic:
+          type: string
+        travelAgentId:
+          type: string
+        thirdPartyConfirmationNumber:
+          type: string
+        version:
+          type: string
+          description: the version number of the syncRes record stored in rawdata
+        rawData:
+          type: object
+          description: the syncRes record matching the search criteria
+
+    Errors:
+      required:
+        - code
+        - message
+      type: object
+      properties:
+        code:
+          type: string
+          description: The overall error code
+        message:
+          type: string
+          description: A descriptive message to describe the error
+        source:
+          type: string
+          description: Optional indication of the platform where the failure occurred.
+            This value is optional.
+        errors:
+          type: array
+          description: The list of additional errors.  This value is optional.
+          items:
+            $ref: '#/components/schemas/Error'
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The error code
+        message:
+          type: string
+          description: The error message
+
+  responses:
+    400:
+      description: Bad Request
+      content:
+        '*/*':
+          schema:
+            $ref: '#/components/schemas/Errors'
+    404:
+      description: Not Found
+      content:
+        '*/*':
+          schema:
+            $ref: '#/components/schemas/Errors'
+    405:
+      description: Method Not Allowed
+      content:
+        '*/*':
+          schema:
+            $ref: '#/components/schemas/Errors'
+    407:
+      description: Proxy authentication required
+      content:
+        '*/*':
+          schema:
+            $ref: '#/components/schemas/Errors'
+    429:
+      description: Too many requests
+      content:
+        '*/*':
+          schema:
+            $ref: '#/components/schemas/Errors'
+    500:
+      description: Internal Server Error
+      content:
+        '*/*':
+          schema:
+            $ref: '#/components/schemas/Errors'
+    default:
+      description: Unknown error
+      content:
+        '*/*':
+          schema:
+            $ref: '#/components/schemas/Errors'
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      name: X-IHG-API-KEY
+      in: header
+
+
+
+

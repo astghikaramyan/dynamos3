@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "guid": "0a0bd2c4-287d-4d79-a9cc-e59f84187b2a",
+    "version": "1.5.0",
+    "correlationId": "IHG/27745224/1",
+    "type": "synchronizeReservations",
+    "source": "AHP",
+    "destinationBlacklist": [
+      "PMS"
+    ],
+    "retransmitCount": 0,
+    "generatedTime": "2020-03-15T00:07:44.462Z",
+    "transmissionTime": "2020-03-15T00:07:44.424Z",
+    "contentEncoding": "gzip-base64"
+  },
+  "context": [
+    {
+      "key": "hotelcode",
+      "value": "ACOMM"
+    },
+    {
+      "key": "ama-request-id",
+      "value": "72E6EE72C00047E3939A2E6AEE5C9563"
+    },
+    {
+      "key": "ama-tracker",
+      "value": "AMA_IAD_PRD_2020-03-15T00:07:44Z_0027428539"
+    }
+  ],
+  "message": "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"
+}

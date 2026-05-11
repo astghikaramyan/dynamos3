@@ -1,0 +1,14 @@
+server:
+  servlet:
+    context-path: /guests/v3/offer
+  port: 8080
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: liveness,readiness,info,health

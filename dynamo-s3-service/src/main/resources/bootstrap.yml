@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: pdp-offer-sync
+  cloud:
+    config:
+      label: pdp-offer-sync-configs-1.0.35

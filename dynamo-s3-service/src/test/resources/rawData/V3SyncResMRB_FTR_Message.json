@@ -1,0 +1,696 @@
+{
+  "meta": {
+    "generationTime": "2025-05-12T02:13:54.916Z"
+  },
+  "data": {
+    "creator": {
+      "hotelSource": "SHGHA",
+      "vendorCode": "WEBWB",
+      "vendorName": "IHG WEB",
+      "vendorTypes": [3],
+      "channelCode": "WB",
+      "metricsCode": "WEB",
+      "channelSubCode": "WB",
+      "metricsName": "ECOMMERCE METRICS"
+    },
+    "requestor": {
+      "hotelSource": "SHGHA",
+      "vendorCode": "IHGES",
+      "vendorName": "IHG ECO SYSTEM",
+      "channelCode": "6C",
+      "metricsCode": "IHG",
+      "channelSubCode": "6C",
+      "metricsName": "IHG Eco System"
+    },
+    "hotelReservation": {
+      "authenticatedUser": {
+        "userId": "WSIHG00ESB",
+        "userFirstName": "WSIHG00ESB",
+        "userLastName": "WSIHG00ESB"
+      },
+      "status": "MY",
+      "lastUpdateDateTime": "2025-05-12T02:13:54",
+      "lastUpdateDateTimeHotelLocalTime": "2025-05-12T10:13:54",
+      "imageStatus": "Committed",
+      "creationDateTime": "2025-05-12T02:13:53",
+      "reservationIds": {
+        "cfNumber": "67753158",
+        "imageId": 2,
+        "committedSequenceNumber": 2
+      },
+      "hotels": [{
+        "chainCode": "IHG",
+        "brandCode": "IC",
+        "propertyCode": "SHGHA",
+        "propertyName": "IC SHANGHAI PUDONG",
+        "countryCode": "CN",
+        "cityCode": "SHA",
+        "regionCode": "8",
+        "propertyCurrency": "CNY"
+      }
+      ],
+      "type": "Individual",
+      "ratePlans": [{
+        "code": "IGCOR",
+        "name": {
+          "en": ["BEST FLEXIBLE RATE"]
+        },
+        "areAmountsConfidential": false,
+        "isIdRequired": false,
+        "isLoyaltyIdRequired": false,
+        "isVoucherRequired": false,
+        "isRewardEarned": true,
+        "isTentativeAllowed": true,
+        "isGroupRatePlan": false,
+        "isFreeNight": false,
+        "isAwardAccepted": false,
+        "isPackage": false,
+        "isHouseUse": false,
+        "isComplimentary": false,
+        "types": ["RPT4"],
+        "sellStrategyCode": "AA1",
+        "priceGridCode": "C1",
+        "isCommissionable": true
+      }
+      ],
+      "products": [{
+        "inventoryTypeCode": "KSUG",
+        "productCode": "SR",
+        "maximumNumberParticipant": 2,
+        "yieldClass": "03",
+        "inventoryTypeName": {
+          "en": ["1 King Classic "]
+        },
+        "pacCode": "NLXU",
+        "attributeCodes": ["AB010", "CC010", "HA060", "NSMK"],
+        "description": {
+          "en": ["35 sqm room with oversized mattress spacious work area free high speed WiFi\n"]
+        }
+      }
+      ],
+      "attributes": [{
+        "code": "AB010",
+        "name": {
+          "en": ["1 King Bed"]
+        },
+        "description": {
+          "en": ["A king bed is larger than a queen size bed, suitable for up to 2 persons. Regional variances in size may apply. King mattress dimensions are typically 76 inches wide by 80 inches long."]
+        }
+      }, {
+        "code": "CC010",
+        "name": {
+          "en": ["Classic"]
+        },
+        "description": {
+          "en": ["Select this attribute if the room meets the criteria found in the branded room classification description."]
+        }
+      }, {
+        "code": "HA060",
+        "name": {
+          "en": ["Stocked Minibar"]
+        },
+        "description": {
+          "en": ["A small stocked refrigerator, used to keep food and drinks cold. Pre-stocked alcoholic and non-alcoholic beverages and snacks may be offered for an additional cost. These may vary in size from 1.7 cubic feet up to 4.5 cubic feet. The smallest cube-shaped mini fridge measures 17 inches wide, 18 7/8 inches deep and 20 1/2 inches tall. "]
+        }
+      }, {
+        "code": "NSMK",
+        "name": {
+          "en": ["Non-Smoking"]
+        },
+        "description": {
+          "en": ["Non-Smoking Attribute"]
+        }
+      }
+      ],
+      "segments": [{
+        "propertyCode": "SHGHA",
+        "synchroNumber": 1,
+        "id": 1,
+        "creationDateTime": "2025-05-12T02:13:53",
+        "creationDateTimeHotelLocalTime": "2025-05-12T10:13:53",
+        "lastUpdateDateTime": "2025-05-12T02:13:53",
+        "lastUpdateDateTimeHotelLocalTime": "2025-05-12T10:13:53",
+        "start": "2025-05-28",
+        "end": "2025-05-29",
+        "segmentHolderId": 1,
+        "customData": {
+          "commEmails": ["swdfgdf1@mailinator.com"],
+          "reservationSubType": ["MB", "FORTER"]
+        },
+        "actionStatus": "NS",
+        "formOfPayment": {
+          "paymentInfo": {
+            "paymentType": 5,
+            "paymentCard": {
+              "cardCode": "VI",
+              "expireDate": "1126",
+              "cardNumber": {
+                "token": "7411775521921111",
+                "longToken": "7411775521921111"
+              },
+              "isCNP": false
+            },
+            "paymentIntent": "Guarantee"
+          }
+        },
+        "offer": {
+          "productUses": [{
+            "id": 1,
+            "period": {
+              "start": "2025-05-28",
+              "end": "2025-05-29"
+            },
+            "inventoryTypeCode": "KSUG",
+            "productRates": {
+              "hasRateChange": false,
+              "dailyRates": [{
+                "start": "2025-05-28",
+                "end": "2025-05-29",
+                "dailyBaseOccRate": {
+                  "bsAmt": "1499.00",
+                  "amtBfTx": "1499.00",
+                  "amtAfTx": "1747.83",
+                  "subTotalServiceCharges": [{
+                    "amount": "149.90",
+                    "isIncludedInRate": false
+                  }
+                  ],
+                  "subTotalTaxes": [{
+                    "amount": "98.93",
+                    "isIncludedInRate": false
+                  }
+                  ]
+                },
+                "dailyExtraOccRate": {
+                  "bsAmt": "0.00",
+                  "amtBfTx": "0.00",
+                  "amtAfTx": "0.00",
+                  "subTotalServiceCharges": [{
+                    "amount": "0.00",
+                    "isIncludedInRate": false
+                  }
+                  ],
+                  "subTotalTaxes": [{
+                    "amount": "0.00",
+                    "isIncludedInRate": false
+                  }
+                  ]
+                },
+                "dailyTotalRate": {
+                  "bsAmt": "1499.00",
+                  "amtBfTx": "1499.00",
+                  "amtAfTx": "1747.83",
+                  "totalTaxes": "248.83",
+                  "taxList": [{
+                    "amount": "149.90",
+                    "taxCode": "F0001",
+                    "isIncludedInRate": false,
+                    "otaCode": "FTT33",
+                    "taxDefIds": [0]
+                  }, {
+                    "amount": "98.93",
+                    "taxCode": "T0001",
+                    "isIncludedInRate": false,
+                    "otaCode": "FTT36",
+                    "taxDefIds": [1]
+                  }
+                  ],
+                  "subTotalServiceCharges": [{
+                    "amount": "149.90",
+                    "isIncludedInRate": false
+                  }
+                  ],
+                  "subTotalTaxes": [{
+                    "amount": "98.93",
+                    "isIncludedInRate": false
+                  }
+                  ],
+                  "rateDefId": 0
+                }
+              }
+              ],
+              "requestedRates": [{
+                "start": "2025-05-28",
+                "end": "2025-05-29",
+                "base": {
+                  "amount": "1499.00"
+                }
+              }
+              ],
+              "ratesDefinition": {
+                "rateChanges": [{
+                  "id": 0,
+                  "start": "2025-05-28",
+                  "end": "2025-05-29",
+                  "amount": "1499.00"
+                }
+                ]
+              },
+              "taxInclusionMode": "followHouse",
+              "pricingFrequency": "PerNight",
+              "pricingMethod": "PerProduct",
+              "totalRate": {
+                "daily": [{
+                  "bsAmt": "1499.00",
+                  "amtBfTx": "1499.00",
+                  "amtAfTx": "1747.83",
+                  "amtType": "Average"
+                }, {
+                  "bsAmt": "1499.00",
+                  "amtBfTx": "1499.00",
+                  "amtAfTx": "1747.83",
+                  "amtType": "Checkin"
+                }
+                ],
+                "payableAmtAfTx": "1747.83",
+                "taxGroups": [{
+                  "amount": "149.90",
+                  "taxCode": "F0001",
+                  "isIncludedInRate": false,
+                  "otaCode": "FTT33",
+                  "taxDefIds": [0]
+                }, {
+                  "amount": "98.93",
+                  "taxCode": "T0001",
+                  "isIncludedInRate": false,
+                  "otaCode": "FTT36",
+                  "taxDefIds": [1]
+                }
+                ],
+                "bsAmt": "1499.00",
+                "amtBfTx": "1499.00",
+                "totalTaxes": "248.83",
+                "amtAfTx": "1747.83",
+                "subTotalServiceCharges": [{
+                  "amount": "149.90",
+                  "isIncludedInRate": false
+                }
+                ],
+                "subTotalTaxes": [{
+                  "amount": "98.93",
+                  "isIncludedInRate": false
+                }
+                ]
+              },
+              "totalBaseOccRate": {
+                "daily": [{
+                  "bsAmt": "1499.00",
+                  "amtBfTx": "1499.00",
+                  "amtAfTx": "1747.83",
+                  "amtType": "Average"
+                }, {
+                  "bsAmt": "1499.00",
+                  "amtBfTx": "1499.00",
+                  "amtAfTx": "1747.83",
+                  "amtType": "Checkin"
+                }
+                ],
+                "payableAmtAfTx": "1747.83",
+                "taxGroups": [{
+                  "amount": "149.90",
+                  "taxCode": "F0001",
+                  "isIncludedInRate": false,
+                  "otaCode": "FTT33",
+                  "taxDefIds": [0]
+                }, {
+                  "amount": "98.93",
+                  "taxCode": "T0001",
+                  "isIncludedInRate": false,
+                  "otaCode": "FTT36",
+                  "taxDefIds": [1]
+                }
+                ],
+                "bsAmt": "1499.00",
+                "amtBfTx": "1499.00",
+                "totalTaxes": "248.83",
+                "amtAfTx": "1747.83",
+                "subTotalServiceCharges": [{
+                  "amount": "149.90",
+                  "isIncludedInRate": false
+                }
+                ],
+                "subTotalTaxes": [{
+                  "amount": "98.93",
+                  "isIncludedInRate": false
+                }
+                ]
+              },
+              "totalExtraOccRate": {
+                "payableAmtAfTx": "0.00",
+                "taxGroups": [{
+                  "amount": "0.00",
+                  "taxCode": "F0001",
+                  "isIncludedInRate": false,
+                  "otaCode": "FTT33",
+                  "taxDefIds": [0]
+                }, {
+                  "amount": "0.00",
+                  "taxCode": "T0001",
+                  "isIncludedInRate": false,
+                  "otaCode": "FTT36",
+                  "taxDefIds": [1]
+                }
+                ],
+                "bsAmt": "0.00",
+                "amtBfTx": "0.00",
+                "totalTaxes": "0.00",
+                "amtAfTx": "0.00",
+                "subTotalServiceCharges": [{
+                  "amount": "0.00",
+                  "isIncludedInRate": false
+                }
+                ],
+                "subTotalTaxes": [{
+                  "amount": "0.00",
+                  "isIncludedInRate": false
+                }
+                ]
+              }
+            },
+            "quantity": 1,
+            "guestCounts": [{
+              "count": 1,
+              "otaCode": "AQC10",
+              "guestType": "ADULT"
+            }
+            ],
+            "totalGuestCounts": [{
+              "count": 1,
+              "otaCode": "AQC10",
+              "guestType": "ADULT"
+            }
+            ],
+            "isMainProduct": true,
+            "ratePlanCode": "IGCOR"
+          }
+          ],
+          "commission": {
+            "percent": "10.00"
+          },
+          "policies": {
+            "checkinTime": "14:00:00",
+            "checkoutTime": "12:00:00",
+            "guarantee": {
+              "isRequired": true,
+              "acceptedGuarantees": {
+                "acceptedFops": ["travelAgencyIata", "paymentCard"],
+                "creditCards": ["AX", "CU", "DC", "JC", "MC", "VI"]
+              }
+            },
+            "earlyDeparture": {
+              "amount": "0.00",
+              "feeType": "Flat",
+              "feeValue": "0.00"
+            },
+            "cancellationNoShow": {
+              "deadline": {
+                "dateTime": "2025-05-27T18:00:00",
+                "deadlineType": "numberOfDaysBeforeCheckin",
+                "deadlineValue": 1
+              },
+              "isGracePeriod": true,
+              "amount": "1747.83",
+              "feeType": "Nights",
+              "feeValue": "1"
+            }
+          },
+          "totalRate": {
+            "daily": [{
+              "bsAmt": "1499.00",
+              "amtBfTx": "1499.00",
+              "amtAfTx": "1747.83",
+              "amtType": "Average"
+            }, {
+              "bsAmt": "1499.00",
+              "amtBfTx": "1499.00",
+              "amtAfTx": "1747.83",
+              "amtType": "Checkin"
+            }
+            ],
+            "payableAmtAfTx": "1747.83",
+            "taxGroups": [{
+              "amount": "149.90",
+              "taxCode": "F0001",
+              "isIncludedInRate": false,
+              "otaCode": "FTT33",
+              "taxDefIds": [0]
+            }, {
+              "amount": "98.93",
+              "taxCode": "T0001",
+              "isIncludedInRate": false,
+              "otaCode": "FTT36",
+              "taxDefIds": [1]
+            }
+            ],
+            "bsAmt": "1499.00",
+            "amtBfTx": "1499.00",
+            "totalTaxes": "248.83",
+            "amtAfTx": "1747.83",
+            "subTotalServiceCharges": [{
+              "amount": "149.90",
+              "isIncludedInRate": false
+            }
+            ],
+            "subTotalTaxes": [{
+              "amount": "98.93",
+              "isIncludedInRate": false
+            }
+            ]
+          },
+          "totalBaseOccRate": {
+            "daily": [{
+              "bsAmt": "1499.00",
+              "amtBfTx": "1499.00",
+              "amtAfTx": "1747.83",
+              "amtType": "Average"
+            }, {
+              "bsAmt": "1499.00",
+              "amtBfTx": "1499.00",
+              "amtAfTx": "1747.83",
+              "amtType": "Checkin"
+            }
+            ],
+            "payableAmtAfTx": "1747.83",
+            "taxGroups": [{
+              "amount": "149.90",
+              "taxCode": "F0001",
+              "isIncludedInRate": false,
+              "otaCode": "FTT33",
+              "taxDefIds": [0]
+            }, {
+              "amount": "98.93",
+              "taxCode": "T0001",
+              "isIncludedInRate": false,
+              "otaCode": "FTT36",
+              "taxDefIds": [1]
+            }
+            ],
+            "bsAmt": "1499.00",
+            "amtBfTx": "1499.00",
+            "totalTaxes": "248.83",
+            "amtAfTx": "1747.83",
+            "subTotalServiceCharges": [{
+              "amount": "149.90",
+              "isIncludedInRate": false
+            }
+            ],
+            "subTotalTaxes": [{
+              "amount": "98.93",
+              "isIncludedInRate": false
+            }
+            ]
+          },
+          "totalExtraOccRate": {
+            "payableAmtAfTx": "0.00",
+            "taxGroups": [{
+              "amount": "0.00",
+              "taxCode": "F0001",
+              "isIncludedInRate": false,
+              "otaCode": "FTT33",
+              "taxDefIds": [0]
+            }, {
+              "amount": "0.00",
+              "taxCode": "T0001",
+              "isIncludedInRate": false,
+              "otaCode": "FTT36",
+              "taxDefIds": [1]
+            }
+            ],
+            "bsAmt": "0.00",
+            "amtBfTx": "0.00",
+            "totalTaxes": "0.00",
+            "amtAfTx": "0.00",
+            "subTotalServiceCharges": [{
+              "amount": "0.00",
+              "isIncludedInRate": false
+            }
+            ],
+            "subTotalTaxes": [{
+              "amount": "0.00",
+              "isIncludedInRate": false
+            }
+            ]
+          }
+        },
+        "creator": {
+          "hotelSource": "SHGHA",
+          "vendorCode": "WEBWB",
+          "vendorName": "IHG WEB",
+          "vendorTypes": [3],
+          "channelCode": "WB",
+          "metricsCode": "WEB",
+          "channelSubCode": "WB",
+          "metricsName": "ECOMMERCE METRICS"
+        },
+        "requestor": {
+          "hotelSource": "SHGHA",
+          "vendorCode": "WEBWB",
+          "vendorName": "IHG WEB",
+          "vendorTypes": [3],
+          "channelCode": "WB",
+          "metricsCode": "WEB",
+          "channelSubCode": "WB",
+          "metricsName": "ECOMMERCE METRICS"
+        },
+        "indicators": {
+          "isConfirmed": true,
+          "isPaidByPoints": false
+        },
+        "factLines": {
+          "en": ["RB CNY466.10 PCT TRAVEL AGENT CMSN. PETS", "NOT ALLOWED.SVC ANIMALS ONLY.NO KENNELS", "AVAIL.DEP RQD FOR CASH PAYING GSTS.DAILY", "SELF OUTDR AND GARAGE PARKING AT CNY20.", "TAX DIFFER BY CITIES. GOVERNMENT TAX"]
+        },
+        "lateArrivalTime": "18:00:00",
+        "consolidatedSegmentStatus": "Guaranteed",
+        "segmentStatus": "BK",
+        "channelPreferredRate": "Check-in",
+        "channelExtraPersonChargeIncluded": false,
+        "taxDefinitions": [{
+          "id": 0,
+          "taxTypeCode": "FTT33",
+          "description": {
+            "en": ["Service Charge 10%"]
+          },
+          "chargeUnit": "PerProduct",
+          "chargeFrequency": "PerDay",
+          "values": [{
+            "value": "10"
+          }
+          ],
+          "computationType": "Percentage",
+          "isIncluded": false,
+          "name": "Service Charge 10",
+          "start": "2025-05-28",
+          "end": "2025-05-29",
+          "code": "F0001",
+          "computationMode": "TaxOnRate"
+        }, {
+          "id": 1,
+          "taxTypeCode": "FTT36",
+          "description": {
+            "en": ["VAT 6%"]
+          },
+          "chargeUnit": "PerProduct",
+          "chargeFrequency": "PerDay",
+          "values": [{
+            "value": "6.6"
+          }
+          ],
+          "computationType": "Percentage",
+          "isIncluded": false,
+          "name": "VAT 6",
+          "start": "2025-05-28",
+          "end": "2025-05-29",
+          "code": "T0001",
+          "computationMode": "TaxOnRate"
+        }
+        ],
+        "cancelByHotelOnly": false,
+        "totalSegment": {
+          "finalPriceAmt": "1747.83"
+        }
+      }
+      ],
+      "userProfiles": [{
+        "id": 1,
+        "personName": {
+          "surname": "a",
+          "givenName": "AmbassadorBusinessRewards"
+        },
+        "addresses": [{
+          "addressLines": ["123 ASJHD"],
+          "cityName": "ATLANTA",
+          "postalCode": "30915",
+          "stateProv": "HI",
+          "countryName": "US",
+          "countryCode": "US",
+          "type": 1
+        }
+        ],
+        "telephones": [{
+          "number": "4441112222",
+          "locationType": 6
+        }
+        ],
+        "emails": [{
+          "address": "swdfgdf1@mailinator.com",
+          "type": 1
+        }
+        ]
+      }
+      ],
+      "totalReservation": [{
+        "bsAmt": "1499.00",
+        "finalPriceAmt": "1747.83",
+        "amtBfTx": "1499.00",
+        "amtAfTx": "1747.83",
+        "totalTaxes": "248.83",
+        "currency": "CNY"
+      }
+      ],
+      "totalOfActiveSegments": [{
+        "bsAmt": "1499.00",
+        "finalPriceAmt": "1747.83",
+        "amtBfTx": "1499.00",
+        "amtAfTx": "1747.83",
+        "totalTaxes": "248.83",
+        "currency": "CNY",
+        "payableTotalTaxes": "0.00",
+        "payHotelTotalTaxes": "0.00"
+      }
+      ],
+      "links": [{
+        "type": "Joint",
+        "id": "99Y0KZZ5P1"
+      }
+      ],
+      "sendUserNotification": false
+    },
+    "modificationChanges": [{
+      "path": "/data/requestor",
+      "op": "upsert"
+    }, {
+      "path": "/data/hotelReservation/authenticatedUser",
+      "op": "upsert"
+    }, {
+      "path": "/data/hotelReservation/status",
+      "op": "upsert"
+    }, {
+      "path": "/data/hotelReservation/lastUpdateDateTime",
+      "op": "upsert"
+    }, {
+      "path": "/data/hotelReservation/lastUpdateDateTimeHotelLocalTime",
+      "op": "upsert"
+    }, {
+      "path": "/data/hotelReservation/reservationIds/imageId",
+      "op": "upsert"
+    }, {
+      "path": "/data/hotelReservation/reservationIds/committedSequenceNumber",
+      "op": "upsert"
+    }, {
+      "path": "/data/hotelReservation/links",
+      "op": "upsert"
+    }
+    ],
+    "action": "Update"
+  }
+}

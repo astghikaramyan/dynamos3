@@ -1,0 +1,16 @@
+{
+  "userPermission": {
+    "permission": {
+      "canAccess": true,
+      "canViewPII": true,
+      "canSendFolio": true,
+      "canSendGRU": false,
+      "isAdmin": false
+    },
+    "aclType": "USE_LIST",
+    "acls": [
+      "ATLCP",
+      "ATLFR"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+spring:
+  cloud:
+    config:
+      uri: https://cfg-ap.ihgint.global:8015/configuration
