@@ -35,9 +35,6 @@ srs:
 
 if:
   gcp:
-    scc:
-      auth:
-        key:
     non-avail:
       topic: msg_archive_esb.src.non-avail
     es:

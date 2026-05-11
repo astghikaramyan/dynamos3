@@ -1,3 +1,9 @@
+
+if:
+  gcp:
+    scc:
+      auth:
+        key:
  '{
           "type": "service_account",
           "project_id": "ca-app-es-dev-444",
